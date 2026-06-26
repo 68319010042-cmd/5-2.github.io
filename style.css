@@ -1,0 +1,181 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+header{
+    background:#AEC6CF;
+    padding:0 5%;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo h2{
+    color:white;
+    padding:15px 0;
+}
+
+.menu{
+    display:flex;
+    list-style:none;
+}
+
+.menu li{
+    position:relative;
+}
+
+.menu li a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:20px;
+    transition:.3s;
+}
+
+.menu li a:hover{
+    background:#084298;
+    border-radius:5px;
+}
+
+.mega-content{
+    position:absolute;
+    top:100%;
+    left:0;
+    width:1000px;
+    background:white;
+    display:none;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+    grid-template-columns: repeat(4,1fr) 300px;
+    gap:20px;
+    z-index:999;
+    border-radius:10px;
+}
+
+.mega-menu:hover .mega-content{
+    display:grid;
+}
+
+.column h3{
+    color:#AEC6CF;
+    margin-bottom:15px;
+    font-size:18px;
+    border-bottom:2px solid #AEC6CF;
+    padding-bottom:5px;
+}
+
+.column a{
+    display:block;
+    color:#333 !important;
+    padding:8px 0 !important;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.column a:hover{
+    color:#AEC6CF !important;
+    transform:translateX(5px);
+}
+
+.promo{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+.promo img{
+    width:100%;
+    border-radius:10px;
+}
+
+.promo h3{
+    margin:15px 0;
+    color:#dc3545;
+}
+
+.promo button{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:.3s;
+}
+
+.promo button:hover{
+    background:#bb2d3b;
+    transform:scale(1.05);
+}
+
+/* Responsive */
+@media(max-width:992px){
+    .menu{
+        flex-direction:column;
+    }
+    .mega-content{
+        position:static;
+        width:100%;
+        grid-template-columns:1fr;
+    }
+}
+.product-grid {
+    flex: 3;
+    display: flex;             /* เปลี่ยนจาก grid เป็น flex */
+    flex-direction: row;       /* กำหนดให้เรียงเป็นแนวนอน */
+    gap: 20px;
+    overflow-x: auto;          /* เพิ่มแถบ Scroll แนวนอนถ้าสินค้าล้นหน้าจอ */
+    padding: 10px 5px 20px 5px;/* เพิ่มพื้นที่ด้านล่างเผื่อแถบ Scrollbar */
+}
+
+/* ล็อคขนาดของการ์ดสินค้าไม่ให้หดตัว */
+.product-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    
+    flex: 0 0 260px;           /* ห้ามหด (0) ห้ามขยาย (0) และล็อคความกว้างไว้ที่ 260px */
+}
+
+/* ตกแต่งแถบ Scrollbar แนวนอนของสินค้าให้ดูสวยและมินิมอลขึ้น */
+.product-grid::-webkit-scrollbar {
+    height: 6px;               /* ความหนาของแถบ Scrollbar แนวนอน */
+}
+.product-grid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.product-grid::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+.product-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color); /* เปลี่ยนเป็นสีส้มเมื่อเอาเมาส์ไปชี้ */
+}
+.product-card img {
+    width: 100%;             /* ให้ความกว้างขยายเต็มกล่องสินค้า (เช่น 260px) */
+    height: 180px;           /* ล็อคความสูงของรูปภาพให้เท่ากันทุกชิ้นเป๊ะๆ */
+    object-fit: cover;       /* คล้ายการจัดภาพโปรไฟล์: ครอบตัดส่วนเกินอัตโนมัติ โดยสัดส่วนภาพไม่เบี้ยว */
+    border-radius: 12px;
+    transition: var(--transition);
+    display: block;          /* ช่วยเคลียร์ช่องว่างแปลกๆ ด้านล่างของรูป */
+}
